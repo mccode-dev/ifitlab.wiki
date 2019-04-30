@@ -33,6 +33,8 @@ pip install -I Django==2.1.4 simplejson django_auth_ldap uwsgi python-ldap
 --- Ubuntu 19.04:
 
 sudo apt-get install python3-dev
+
+
 pip install -I Django==2.1.4 simplejson django_auth_ldap uwsgi python-ldap scipy numpy
 
 
