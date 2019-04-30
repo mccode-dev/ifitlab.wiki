@@ -31,7 +31,7 @@ pip install -I Django==2.1.4 simplejson django_auth_ldap uwsgi python-ldap
 ```
 
 --- Ubuntu 19.04:
-
+```
 sudo apt-get install python3-dev
 
 
@@ -40,3 +40,25 @@ pip install -I Django==2.1.4 simplejson django_auth_ldap uwsgi python-ldap scipy
 
 virtualenv -p python3 iflvenv
 source iflvenv/bin/activate
+```
+Install Matlab 2019A and the python interface as usual. 
+
+```
+./manage.py gentypes ifitlib .
+./manage.py collectstatic
+./manage.py migrate
+./manage.py createsuperuser
+```
+
+Add to Nginx config:
+```
+    # ifitlab
+    location /ifl/ifl-static {
+        alias      /srv/mcweb/ifitlab/iflproj/static;
+    }
+    location /ifl {
+        uwsgi_pass unix:/srv/mcweb/ifitlab/ifl.sock;
+        include    /etc/nginx/uwsgi_params; #these also exist in /etc/nginx/
+        add_header Cache-Control "no-cache, public, must-revalidate, proxy-revalidate";
+    }
+```
